@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#171a20"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Хроники Валерин">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png">
+<title>Хроники Валерин</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="sigil">✧</div><div><div class="eyebrow">ЛИЧНЫЙ АРХИВ ДОМА ШЕВАР</div><h1>Хроники Валерин</h1></div>
+  <button class="iconbtn" id="settingsBtn" aria-label="Резервная копия">⋯</button>
+</header>
+<main>
+<section id="home" class="screen active">
+  <div class="hero"><div class="eyebrow">АРХИВ БУРЕСВЕТА · КАМПАНИЯ</div><h2>Путь ещё не окончен.</h2><p>Каждая тайна оставляет след. Каждое решение меняет путь.</p>
+    <div class="progressline"><span id="progressBar"></span></div><div class="progressmeta"><span id="progressText">0 из 7 целей выполнено</span><span id="progressPct">0%</span></div>
+  </div>
+  <div class="sectionhead"><h3>На повестке</h3><button class="textbtn" data-go="goals">Все цели →</button></div>
+  <div id="activeGoals" class="stack"></div>
+  <div class="sectionhead"><h3>Последние записи</h3><button class="textbtn" data-go="journal">Журнал →</button></div>
+  <div id="recentNotes" class="stack"></div>
+</section>
+<section id="goals" class="screen">
+  <div class="pagetitle"><div class="eyebrow">ЗАДАЧИ И НАМЕРЕНИЯ</div><h2>Цели кампании</h2><p>Большие замыслы и шаги, которые приближают к ним.</p></div>
+  <div class="tabs"><button class="tab selected" data-filter="Все">Все</button><button class="tab" data-filter="Долгосрочная">Долгосрочные</button><button class="tab" data-filter="Краткосрочная">Краткосрочные</button></div>
+  <div id="goalList" class="stack"></div><button class="primary wide" id="addGoal">＋ Новая цель</button>
+</section>
+<section id="journal" class="screen">
+  <div class="pagetitle"><div class="eyebrow">ПАМЯТЬ О ПЕРЕЖИТОМ</div><h2>Записи кампании</h2><p>События, открытия, обещания и имена, которые нельзя забыть.</p></div>
+  <div id="noteList" class="stack"></div><button class="primary wide" id="addNote">＋ Новая запись</button>
+</section>
+<section id="settings" class="screen">
+  <div class="pagetitle"><div class="eyebrow">СОХРАННОСТЬ АРХИВА</div><h2>Настройки</h2><p>Данные хранятся локально в Safari на этом устройстве.</p></div>
+  <div class="panel"><h3>Резервная копия</h3><p>Экспортируй файл JSON в приложение «Файлы» или iCloud Drive. Импорт восстановит цели и записи из файла.</p><button class="primary wide" id="exportBtn">↓ Экспортировать архив</button><label class="secondary wide filelabel">↑ Импортировать архив<input type="file" id="importFile" accept="application/json"></label></div>
+  <div class="panel"><h3>О приложении</h3><p>Хроники Валерин · автономный личный журнал персонажа.</p><p class="muted">Для установки на iPhone открой опубликованный адрес в Safari и выбери «Поделиться» → «На экран Домой».</p></div>
+</section>
+</main>
+<nav class="bottom">
+<button class="navitem active" data-go="home"><span>⌂</span>Обзор</button><button class="navitem" data-go="goals"><span>◇</span>Цели</button><button class="navitem" data-go="journal"><span>▤</span>Записи</button><button class="navitem" data-go="settings"><span>⚙</span>Архив</button>
+</nav>
+<div class="modal hidden" id="modal"><div class="sheet"><div class="sheethead"><h3 id="modalTitle">Новая цель</h3><button class="iconbtn" id="closeModal">✕</button></div><form id="editForm">
+<input type="hidden" id="itemId"><label>Название<input id="itemName" required maxlength="90" placeholder="Например, Найти Вражду"></label>
+<div id="goalFields"><label>Тип<select id="itemType"><option>Краткосрочная</option><option>Долгосрочная</option></select></label><label>Приоритет<select id="itemPriority"><option>Средний</option><option>Высокий</option><option>Критический</option><option>Низкий</option></select></label><label>Статус<select id="itemStatus"><option>Не начато</option><option>В процессе</option><option>Приостановлено</option><option>Выполнено</option><option>Провалено</option></select></label></div>
+<label>Описание<textarea id="itemDesc" rows="4" placeholder="Что предстоит сделать?"></textarea></label>
+<div class="formactions"><button type="button" class="secondary" id="deleteItem">Удалить</button><button class="primary" type="submit">Сохранить</button></div>
+</form></div></div>
+<script src="app.js"></script>
+</body></html>
